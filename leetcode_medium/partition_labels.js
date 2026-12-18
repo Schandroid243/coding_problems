@@ -49,7 +49,7 @@
     Greedy parce que c'est un raisonnement de portée maximale qu'on repousse en avançant
 
     Temps : reconnaissance du pattern 40 min / code ... min
-    Réussi seul ? non / avec indice / oui
+    Réussi seul ? non / avec indice / oui / avec aide
 */
 
 function partitionLabels(s) {
@@ -68,6 +68,7 @@ function partitionLabels(s) {
   for (let i = 0; i < s.length; i++) {
     //Comment la lettre s[i] peut-elle être repousser end ?
     const index = s.charCodeAt(i) - 97;
+    end = Math.max(end, last[index]);
     if (i === end) {
       //On coupe : que pousser dans sizes, et où recommencer la partie suivante ?
       sizes.push(end - start + 1);
@@ -76,3 +77,7 @@ function partitionLabels(s) {
   }
   return sizes;
 }
+
+const s = "ababcbacadefegdehijhklij";
+
+console.log(partitionLabels(s));
